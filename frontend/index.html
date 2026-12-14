@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trie Autocomplete Full-Stack</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Trie Autocomplete</h1>
+      <p class="subtitle">Real-time prefix search powered by a Python Trie backend over JSON</p>
+      <div class="status-bar">
+        <span id="connection-status" class="badge badge-connecting">Connecting...</span>
+        <span id="trie-stats" class="stats">Words: -- | Nodes: --</span>
+      </div>
+    </header>
+
+    <section class="card search-section">
+      <label for="search-input" class="label">Search Prefix</label>
+      <div class="search-wrapper">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Type a prefix (e.g., auto, py, json, trie)..."
+          autocomplete="off"
+        />
+        <button id="clear-btn" type="button" title="Clear">Clear</button>
+      </div>
+      <ul id="suggestions-list" class="suggestions-list"></ul>
+      <p id="search-meta" class="meta-text"></p>
+    </section>
+
+    <section class="card insert-section">
+      <h2>Add Word to Trie</h2>
+      <form id="insert-form" class="insert-form">
+        <input
+          type="text"
+          id="new-word-input"
+          placeholder="New word (e.g., algorithm)"
+          required
+        />
+        <input
+          type="number"
+          id="new-freq-input"
+          value="10"
+          min="1"
+          max="1000"
+          title="Initial weight/frequency"
+        />
+        <button type="submit">Add Word</button>
+      </form>
+      <p id="insert-feedback" class="feedback-text"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
